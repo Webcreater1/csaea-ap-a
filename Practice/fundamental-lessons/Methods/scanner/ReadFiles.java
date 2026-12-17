@@ -117,5 +117,58 @@ public class ReadFiles {
         System.out.println(bestName);
         return bestName;
     }
-    
+
+    public static void printRecords(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+
+        while (s.hasNext()) {
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
+            String name = parts[0];
+            int score = Integer.parseInt(parts[1]);
+            System.out.println(name + " ---> " + (score + 3) + " with curve.");
+            
+        }
+        s.close();
+    }  
+
+    public static ArrayList<Integer> readScores(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<Integer> scores = new ArrayList<Integer>();
+        while (s.hasNext()) {
+            s.next();
+            scores.add(s.nextInt());
+        }
+        s.close();
+        System.out.println(scores);
+        return scores;
+    }
+
+    public static double averageScore(ArrayList<Integer> scores) {
+        int sum = 0;
+
+        for (int score : scores) {
+            sum += score;
+        }
+
+        return (double) sum / scores.size();
+
+    }
+
+    public static ArrayList<String> passing(String filename,int cutoff) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> goodName = new ArrayList<String>();
+        while (s.hasNext()) {
+            String name = s.next();
+            int grade = s.nextInt();
+            
+            if (grade > cutoff){
+                goodName.add(name);
+            }
+        }
+        s.close();
+        System.out.println(goodName);
+        return goodName;
+    }
+
 }
