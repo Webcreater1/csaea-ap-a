@@ -16,6 +16,7 @@ public class ReadFilesTester {
         ReadFiles.averageScore(scores);
         ArrayList<String> goodName = ReadFiles.passing("grades.txt", 90);
         ReadFiles.receipt("microcenter.txt");
+        ReadFiles.deadParts("bench_test.txt", "motor");
 
     }
 }

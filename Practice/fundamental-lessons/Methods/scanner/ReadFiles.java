@@ -188,4 +188,29 @@ public class ReadFiles {
         return total;
     }
 
+    // Challenge Bench Test with John Marran and Nate Ventura
+    public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> sameCategory = new ArrayList<String>();
+        while (s.hasNext()) {
+            String part = s.next();
+            String type = s.next();
+            boolean works = s.nextBoolean();
+            if (works) {
+                System.out.println(part + " [" + type + "] " + " OK");
+            }
+            else {
+                System.out.println(part + " [" + type + "] " + " DEAD");
+            }
+            if (type.equals(category) && works == false) {
+                sameCategory.add(part);
+            }
+
+        }
+        s.close();
+        System.out.println(sameCategory);
+        return sameCategory;
+        
+    }
+
 }
