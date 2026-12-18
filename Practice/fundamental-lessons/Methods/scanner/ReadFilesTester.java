@@ -15,6 +15,7 @@ public class ReadFilesTester {
         ArrayList<Integer> scores = ReadFiles.readScores("grades.txt");
         ReadFiles.averageScore(scores);
         ArrayList<String> goodName = ReadFiles.passing("grades.txt", 90);
+        ReadFiles.receipt("microcenter.txt");
 
     }
 }

@@ -162,13 +162,30 @@ public class ReadFiles {
             String name = s.next();
             int grade = s.nextInt();
             
-            if (grade > cutoff){
+            if (grade >= cutoff){
                 goodName.add(name);
             }
         }
         s.close();
         System.out.println(goodName);
         return goodName;
+    }
+
+    // challenge 4 with John Marran and Nate Ventura
+    public static double receipt(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        double total = 0.0;
+        
+        while (s.hasNext()) {
+            String item = s.next();
+            double cost = s.nextDouble();
+            int num = s.nextInt();
+
+            total += (num*cost);
+        }
+        s.close();
+        System.out.println(total);
+        return total;
     }
 
 }
